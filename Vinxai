@@ -1,0 +1,169 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krown Network</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Press Start 2P', cursive;
+      background: url('ec78b957-42a4-441a-bdd2-8eb6e76f0d5b.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      min-height: 200vh; /* doubled height for scroll */
+      padding: 50px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .logo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #00ffcc;
+      text-shadow: 3px 3px 5px black;
+      margin-bottom: 30px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 15px;
+      font-size: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #5865F2;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 4px 4px 10px black;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .button.store {
+      background: #28a745;
+    }
+
+    .notes {
+      position: relative;
+      margin-top: 100px;
+    }
+
+    .note {
+      width: 260px;
+      height: 200px;
+      background: #f8ff8a;
+      padding: 20px;
+      border-radius: 10px;
+      position: absolute;
+      box-shadow: 8px 8px 20px rgba(0,0,0,0.8);
+      font-size: 12px;
+      color: #222;
+      border: 3px solid #444;
+      opacity: 0;
+      transform: translateX(100vw);
+      transition: all 1s ease;
+    }
+
+    .note.show {
+      opacity: 1;
+      transform: translateX(0) rotateZ(var(--rotate));
+    }
+
+    .note:nth-child(1) { top: 100px; left: 5%; --rotate: -5deg; background: #ffeb3b; }
+    .note:nth-child(2) { top: 150px; right: 8%; --rotate: 3deg; background: #ffd180; }
+    .note:nth-child(3) { top: 300px; left: 15%; --rotate: -2deg; background: #b2ff59; }
+    .note:nth-child(4) { top: 400px; right: 12%; --rotate: 6deg; background: #80d8ff; }
+    .note:nth-child(5) { top: 600px; left: 25%; --rotate: -4deg; background: #ff9ef3; }
+    .note:nth-child(6) { top: 750px; right: 20%; --rotate: 5deg; background: #ff8a65; }
+
+    .note-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #000;
+      text-shadow: 1px 1px 0px #fff;
+    }
+
+    .note p {
+      font-size: 10px;
+      text-align: left;
+      color: #000;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay">
+    <img src="8843dc80e2f0c37471d62f19a2c972bb.png" alt="Krown Logo" class="logo">
+    <h1>Wellcome to Krown Network</h1>
+    <a href="https://discord.gg/vbxK6Em5Ju" class="button" target="_blank">Join Discord</a>
+    <a href="#" class="button store">Store</a>
+
+    <div class="notes">
+      <div class="note">
+        <div class="note-title">🏰 Krown Network</div>
+        <p>Your ultimate Minecraft hub with pro PvP and fun adventures!</p>
+      </div>
+      <div class="note">
+        <div class="note-title">🛡 Bedwars</div>
+        <p>Protect your bed, destroy others! Strategic, fast-paced combat on floating islands!</p>
+      </div>
+      <div class="note">
+        <div class="note-title">⚔ Practice Mode</div>
+        <p>Train with advanced PvP kits and scenarios. Become the ultimate fighter!</p>
+      </div>
+      <div class="note">
+        <div class="note-title">🧱 Daily Events</div>
+        <p>New challenges and fun every day with rewards and custom maps.</p>
+      </div>
+      <div class="note">
+        <div class="note-title">👥 Friendly Community</div>
+        <p>Helpful staff, voice chat, giveaways, and active members waiting to welcome you!</p>
+      </div>
+      <div class="note">
+        <div class="note-title">🎮 Lag-Free</div>
+        <p>Super-smooth gameplay hosted on premium servers, optimized for PvP.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scroll animation trigger
+    window.addEventListener('scroll', () => {
+      const notes = document.querySelectorAll('.note');
+      const triggerPoint = window.innerHeight * 0.9;
+
+      notes.forEach(note => {
+        const noteTop = note.getBoundingClientRect().top;
+        if (noteTop < triggerPoint) {  
+          note.classList.add('show');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
